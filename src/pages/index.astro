@@ -1,0 +1,408 @@
+---
+const links = {
+	github: 'https://github.com/AAshe1224',
+	linkedin: 'https://www.linkedin.com/in/austin-ashe-7b1a99294',
+	email: 'mailto:austinashe.tech@gmail.com',
+};
+
+const icons = {
+	github:
+		'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>',
+	linkedin:
+		'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+	email:
+		'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>',
+};
+
+const nav = [
+	['projects', 'Projects'],
+	['experience', 'Experience'],
+	['skills', 'Skills'],
+	['education', 'Education'],
+	['contact', 'Contact'],
+];
+
+const projects = [
+	{
+		title: 'Wingman',
+		status: 'Live on the App Store',
+		security: 'Request rate limiting against abuse · admin approval before access · private to each organization',
+		description:
+			'Private sober-ride coordination app for Greek life organizations, covering ride requests, live tracking and admin management.',
+		features: 'Shift scheduling, broadcast announcements, live ETA tracking, Edge Function push notifications, iOS CI/CD with CodeMagic.',
+		tags: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'Mapbox'],
+		links: [
+			{ label: 'App Store', href: 'https://apps.apple.com/us/app/wingman-sober-rides/id6757724996' },
+			{ label: 'Website', href: 'https://aashe1224.github.io/riderview-site/' },
+		],
+	},
+	{
+		title: 'CPA Intake & Case Management System',
+		status: 'Client project',
+		security: 'MFA/TOTP sign-in · PII masking · redacted CSV exports',
+		description: 'Secure client intake and case management for an accounting firm, built to meet its client data-handling requirements.',
+		features: 'Found and fixed a row-level security recursion bug and a cross-organization privilege escalation before launch.',
+		tags: ['PostgreSQL', 'Row-Level Security', 'MFA/TOTP'],
+		links: [],
+	},
+	{
+		title: 'Spotlight',
+		status: 'In development',
+		security: 'Token-gated public forms · tenant isolation',
+		description: 'Multi-tenant SaaS replacing spreadsheet rate tracking for a media and advertising business.',
+		features: 'Staff dashboard with change tracking and automated email reminders.',
+		tags: ['Multi-tenant SaaS', 'Dashboards', 'Email automation'],
+		links: [],
+	},
+	{
+		title: 'LabLens',
+		status: 'JMU team project',
+		description: 'Component-driven React dashboard showing real-time IoT occupancy for computer lab workstations, fed by a machine-vision system.',
+		tags: ['React', 'JavaScript', 'IoT'],
+		links: [{ label: 'GitHub', href: 'https://github.com/LabLens-JMU/Frontend' }],
+	},
+];
+
+const freelanceBullets = [
+	'Built a secure client intake and case management system for a CPA firm with MFA/TOTP authentication, PII masking and redacted CSV exports.',
+	'Found and fixed production security issues, including a row-level security recursion bug and a cross-organization privilege escalation.',
+	'Built a multi-tenant SaaS platform for a media/advertising business, replacing a spreadsheet workflow with token-gated forms, a change-tracked staff dashboard and automated reminders.',
+];
+
+const skillGroups = [
+	{ name: 'Languages and Frameworks', items: ['Python', 'JavaScript', 'Dart', 'HTML/CSS', 'React', 'Flutter'] },
+	{ name: 'Databases and Backend', items: ['PostgreSQL', 'MySQL', 'Supabase (Auth, RLS, Edge Functions)', 'ER Diagrams', 'REST APIs'] },
+	{ name: 'Cybersecurity and Networking', items: ['Kali Linux', 'Wireshark', 'MFA/TOTP', 'PII masking and redaction', 'Networking fundamentals'] },
+	{ name: 'Tools', items: ['Git', 'GitHub', 'CodeMagic CI/CD', 'Mapbox', 'Figma', 'Microsoft Office'] },
+];
+
+const coursework = [
+	'Information Security and Privacy',
+	'Wireless Networking and Security',
+	'Societal and Ethical Issues in IT',
+	'Database Management Systems',
+	'Web Technologies',
+	'Advanced Networking',
+	'Criminalistics',
+	'Courts and the Judiciary',
+];
+
+const ext = { target: '_blank', rel: 'noopener' };
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Austin Ashe | IT & Security Portfolio</title>
+		<meta
+			name="description"
+			content="Austin Ashe: JMU Information Technology student, CompTIA Security+ certified developer building secure apps people actually use."
+		/>
+		<script is:inline>document.documentElement.classList.add('js');</script>
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+
+		<aside class="sidebar">
+			<div class="id">
+				<a class="name" href="#top">Austin Ashe</a>
+				<p class="degree">B.S. IT · JMU '27</p>
+				<p class="badge">✓ CompTIA Security+<span class="mono badge-code">SY0-701 · Aug 2026</span></p>
+			</div>
+			<button class="menu-toggle" aria-controls="site-nav" aria-expanded="false">
+				<span class="sr">Menu</span><span class="bars" aria-hidden="true"></span>
+			</button>
+			<nav id="site-nav" aria-label="Sections">
+				<ul>
+					{nav.map(([id, label]) => <li><a class="nav-link" href={`#${id}`}>{label}</a></li>)}
+				</ul>
+				<div class="icons">
+					<a href={links.github} {...ext} aria-label="GitHub" set:html={icons.github} />
+					<a href={links.linkedin} {...ext} aria-label="LinkedIn" set:html={icons.linkedin} />
+					<a href={links.email} aria-label="Email" set:html={icons.email} />
+				</div>
+			</nav>
+		</aside>
+
+		<main id="main">
+			<header id="top" class="hero">
+				<p class="eyebrow mono">B.S. Information Technology · James Madison University</p>
+				<h1>Austin Ashe</h1>
+				<p class="headline">IT student and Security+ certified developer building secure apps people actually use</p>
+				<div class="actions">
+					<a class="btn" href="#projects">View Projects</a>
+					<a class="icon-btn" href={links.github} {...ext} aria-label="GitHub" set:html={icons.github} />
+					<a class="icon-btn" href={links.linkedin} {...ext} aria-label="LinkedIn" set:html={icons.linkedin} />
+				</div>
+			</header>
+
+			<section id="projects" class="reveal" aria-labelledby="projects-h">
+				<h2 id="projects-h"><span class="mono">01</span> Projects</h2>
+				<div class="grid">
+					{
+						projects.map((p) => (
+							<article class="card">
+								<div class="shot" aria-hidden="true">Screenshot coming soon</div>
+								<div class="card-head">
+									<h3>{p.title}</h3>
+									{p.status && <span class="status mono">{p.status}</span>}
+								</div>
+								{p.security && (
+									<p class="security">
+										<span class="sr">Security highlights: </span>
+										<span aria-hidden="true">🔒 </span>
+										{p.security}
+									</p>
+								)}
+								<p>{p.description}</p>
+								{p.features && <p class="muted">{p.features}</p>}
+								<ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+								{p.links.length > 0 && (
+									<p class="card-links">
+										{p.links.map((l) => (
+											<a href={l.href} {...ext}>{l.label} ↗</a>
+										))}
+									</p>
+								)}
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<section id="experience" class="reveal" aria-labelledby="experience-h">
+				<h2 id="experience-h"><span class="mono">02</span> Experience</h2>
+				<div class="role">
+					<div class="role-head">
+						<h3>Freelance Software Developer</h3>
+						<span class="mono muted">2025 – Present</span>
+					</div>
+					<p class="muted">Independent Consultant</p>
+					<ul class="bullets">{freelanceBullets.map((b) => <li>{b}</li>)}</ul>
+				</div>
+				<div class="role">
+					<div class="role-head">
+						<h3>Front of House Team Member, Chick-fil-A</h3>
+						<span class="mono muted">2022 – Present</span>
+					</div>
+				</div>
+			</section>
+
+			<section id="skills" class="reveal" aria-labelledby="skills-h">
+				<h2 id="skills-h"><span class="mono">03</span> Skills</h2>
+				<div class="skills">
+					{
+						skillGroups.map((g) => (
+							<div>
+								<h3>{g.name}</h3>
+								<ul class="tags">{g.items.map((i) => <li>{i}</li>)}</ul>
+							</div>
+						))
+					}
+				</div>
+			</section>
+
+			<section id="education" class="reveal" aria-labelledby="education-h">
+				<h2 id="education-h"><span class="mono">04</span> Education &amp; Certifications</h2>
+				<div class="role">
+					<div class="role-head">
+						<h3>B.S. Information Technology, James Madison University</h3>
+						<span class="mono muted">Expected May 2027</span>
+					</div>
+					<p class="muted">Minor in Criminal Justice</p>
+					<h4>Relevant coursework</h4>
+					<ul class="tags">{coursework.map((c) => <li>{c}</li>)}</ul>
+				</div>
+				<div class="cert">
+					<span class="cert-mark" aria-hidden="true">✓</span>
+					<div>
+						<h3>CompTIA Security+</h3>
+						<p class="mono muted">SY0-701 · Earned Aug 2026</p>
+					</div>
+				</div>
+				<div class="role">
+					<h3>Sigma Phi Epsilon: Vice President of Risk Management</h3>
+				</div>
+			</section>
+
+			<section id="contact" class="reveal" aria-labelledby="contact-h">
+				<h2 id="contact-h"><span class="mono">05</span> Contact</h2>
+				<p class="lead">I'm looking for roles in cybersecurity and law enforcement technology. The fastest way to reach me is email.</p>
+				<div class="actions">
+					<a class="btn" href={links.email}>austinashe.tech@gmail.com</a>
+					<a class="icon-btn" href={links.github} {...ext} aria-label="GitHub" set:html={icons.github} />
+					<a class="icon-btn" href={links.linkedin} {...ext} aria-label="LinkedIn" set:html={icons.linkedin} />
+				</div>
+			</section>
+
+			<footer class="mono muted">© 2026 Austin Ashe</footer>
+		</main>
+
+		<script>
+			const sections = document.querySelectorAll<HTMLElement>('.reveal');
+			const reveal = new IntersectionObserver(
+				(entries) => {
+					for (const e of entries) {
+						if (e.isIntersecting) {
+							e.target.classList.add('visible');
+							reveal.unobserve(e.target);
+						}
+					}
+				},
+				{ threshold: 0.1 },
+			);
+			sections.forEach((s) => reveal.observe(s));
+
+			const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link');
+			// Contact is short and last, so it never reaches the band below; at the page bottom it wins.
+			const atBottom = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+			const setCurrent = (id: string) => {
+				const current = atBottom() ? 'contact' : id;
+				navLinks.forEach((a) =>
+					a.getAttribute('href') === `#${current}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'),
+				);
+			};
+			const spy = new IntersectionObserver(
+				(entries) => {
+					for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id);
+				},
+				{ rootMargin: '-40% 0px -55% 0px' },
+			);
+			sections.forEach((s) => spy.observe(s));
+			addEventListener('scroll', () => atBottom() && setCurrent('contact'), { passive: true });
+
+			const sidebar = document.querySelector('.sidebar')!;
+			const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+			const setMenu = (open: boolean) => {
+				sidebar.classList.toggle('menu-open', open);
+				toggle.setAttribute('aria-expanded', String(open));
+			};
+			toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+			navLinks.forEach((a) => a.addEventListener('click', () => setMenu(false)));
+		</script>
+
+		<style is:global>
+			:root {
+				--bg: #0b0d10;
+				--panel: #0e1217;
+				--card: #11151a;
+				--line: #1d2229;
+				--text: #d6dae0;
+				--heading: #f2f4f7;
+				--muted: #8a93a0;
+				--accent: #60a5fa;
+				--sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+				--mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+				--side: 240px;
+			}
+			* { box-sizing: border-box; }
+			html { background: var(--bg); color: var(--text); font: 16px/1.65 var(--sans); }
+			body { margin: 0; }
+			h1, h2, h3, h4 { color: var(--heading); line-height: 1.25; margin: 0; }
+			a { color: var(--accent); text-decoration: none; }
+			a:hover { text-decoration: underline; }
+			:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+			.mono { font-family: var(--mono); }
+			.muted { color: var(--muted); }
+			.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+			.skip { position: absolute; left: 1rem; top: -3rem; z-index: 20; background: var(--accent); color: #06121f; padding: .5rem 1rem; border-radius: 6px; font-weight: 600; }
+			.skip:focus { top: 1rem; }
+
+			/* Sidebar */
+			.sidebar { position: fixed; inset: 0 auto 0 0; width: var(--side); padding: 2.5rem 1.5rem; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 2rem; z-index: 10; }
+			.name { color: var(--heading); font-weight: 700; font-size: 1.15rem; }
+			.degree { margin: .2rem 0 0; color: var(--muted); font-size: .85rem; }
+			.badge { margin: .9rem 0 0; padding: .45rem .6rem; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 6px; color: var(--accent); font-size: .8rem; }
+			.badge-code { display: block; color: var(--muted); font-size: .72rem; margin-top: .1rem; }
+			nav ul { list-style: none; margin: 0; padding: 0; }
+			.nav-link { display: block; padding: .4rem .75rem; color: var(--muted); border-left: 2px solid transparent; }
+			.nav-link:hover { color: var(--heading); text-decoration: none; }
+			.nav-link[aria-current='true'] { color: var(--accent); border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+			.icons { display: flex; gap: 1rem; margin-top: 2.5rem; }
+			.icons a, .icon-btn { color: var(--muted); display: inline-flex; }
+			.icons a:hover, .icon-btn:hover { color: var(--accent); }
+			.icons svg { width: 20px; height: 20px; }
+			.menu-toggle { display: none; }
+
+			/* Main column */
+			main { margin-left: var(--side); padding: 0 clamp(1.5rem, 5vw, 4rem); max-width: calc(var(--side) + 900px); }
+			section, .hero { padding: 6rem 0 0; }
+			.hero { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; padding-top: 4rem; }
+			.eyebrow { color: var(--accent); font-size: .8rem; margin: 0 0 .75rem; }
+			h1 { font-size: clamp(2.6rem, 6vw, 4rem); letter-spacing: -.03em; }
+			.headline { font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--muted); max-width: 34rem; margin: 1rem 0 2rem; }
+			.actions { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+			.btn { background: var(--accent); color: #06121f; font-weight: 600; padding: .7rem 1.3rem; border-radius: 8px; }
+			.btn:hover { text-decoration: none; filter: brightness(1.1); }
+			.icon-btn svg { width: 24px; height: 24px; }
+			h2 { font-size: 1.6rem; margin-bottom: 2rem; }
+			h2 .mono { color: var(--accent); font-size: .9rem; margin-right: .5rem; }
+			h3 { font-size: 1.1rem; }
+			h4 { font-size: .9rem; color: var(--muted); font-weight: 600; margin: 1.25rem 0 .5rem; }
+			.lead { max-width: 36rem; margin: 0 0 1.5rem; }
+
+			/* Cards */
+			.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+			.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: .6rem; transition: transform .2s ease, border-color .2s ease; }
+			.card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+			.card p { margin: 0; font-size: .95rem; }
+			.shot { height: 150px; border-radius: 8px; margin-bottom: .4rem; display: grid; place-items: center; color: #4a525d; font-size: .8rem; background: repeating-linear-gradient(45deg, #151a20 0 10px, #12161b 10px 20px); }
+			.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
+			.status { font-size: .72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: .1rem .55rem; }
+			.security { color: var(--accent); font-size: .9rem !important; }
+			.tags { list-style: none; padding: 0; margin: .25rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+			.tags li { font-size: .78rem; padding: .2rem .65rem; border: 1px solid var(--line); border-radius: 99px; color: #aab2bd; }
+			.card-links { display: flex; gap: 1.25rem; margin-top: auto !important; padding-top: .5rem; }
+
+			/* Experience / education */
+			.role, .cert { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+			.role p { margin: .25rem 0 0; }
+			.role-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
+			.role-head .mono { font-size: .8rem; }
+			.bullets { margin: .75rem 0 0; padding-left: 1.1rem; }
+			.bullets li { margin-bottom: .4rem; }
+			.bullets li::marker { color: var(--accent); }
+			.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.75rem; }
+			.skills h3 { font-size: .95rem; margin-bottom: .5rem; }
+			.cert { display: flex; align-items: center; gap: 1rem; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+			.cert p { margin: 0; font-size: .85rem; }
+			.cert-mark { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font-weight: 700; }
+			footer { padding: 5rem 0 2.5rem; font-size: .8rem; }
+
+			/* Fade-in: only hidden once JS has run, so no-JS visitors see everything */
+			html.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+			html.js .reveal.visible { opacity: 1; transform: none; }
+			@media print { html.js .reveal { opacity: 1; transform: none; transition: none; } }
+			@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+			@media (prefers-reduced-motion: reduce) {
+				html.js .reveal { opacity: 1; transform: none; transition: none; }
+				.card { transition: none; }
+				.card:hover { transform: none; }
+			}
+
+			/* Mobile: sidebar becomes a sticky top bar */
+			@media (max-width: 859px) {
+				.sidebar { position: sticky; top: 0; width: auto; inset: auto; padding: .85rem 1.25rem; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0; border-right: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(8px); }
+				.degree, .badge { display: none; }
+				.menu-toggle { display: inline-flex; background: none; border: 1px solid var(--line); border-radius: 6px; padding: .55rem .5rem; cursor: pointer; }
+				.bars, .bars::before, .bars::after { display: block; width: 20px; height: 2px; background: var(--text); position: relative; }
+				.bars::before, .bars::after { content: ''; position: absolute; }
+				.bars::before { top: -6px; }
+				.bars::after { top: 6px; }
+				nav { width: 100%; padding-top: .75rem; }
+				html.js nav { display: none; }
+				html:not(.js) .menu-toggle { display: none !important; }
+				html.js .menu-open nav { display: block; }
+				.icons { margin: .75rem 0 .25rem .75rem; }
+				main { margin-left: 0; }
+				section { padding-top: 4rem; scroll-margin-top: 4rem; }
+				.hero { min-height: 0; padding: 3.5rem 0 1rem; }
+				.grid { grid-template-columns: 1fr; }
+			}
+		</style>
+	</body>
+</html>
