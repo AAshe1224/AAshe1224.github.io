@@ -77,14 +77,18 @@ const skillGroups = [
 ];
 
 const coursework = [
-	'Information Security and Privacy',
-	'Wireless Networking and Security',
-	'Societal and Ethical Issues in IT',
-	'Database Management Systems',
-	'Web Technologies',
-	'Advanced Networking',
-	'Criminalistics',
-	'Courts and the Judiciary',
+	{
+		name: 'Information Technology',
+		courses: [
+			'Information Security and Privacy',
+			'Wireless Networking and Security',
+			'Societal and Ethical Issues in IT',
+			'Database Management Systems',
+			'Web Technologies',
+			'Advanced Networking',
+		],
+	},
+	{ name: 'Criminal Justice', courses: ['Criminalistics', 'Courts and the Judiciary'] },
 ];
 
 const ext = { target: '_blank', rel: 'noopener' };
@@ -184,12 +188,6 @@ const ext = { target: '_blank', rel: 'noopener' };
 					<p class="muted">Independent Consultant</p>
 					<ul class="bullets">{freelanceBullets.map((b) => <li>{b}</li>)}</ul>
 				</div>
-				<div class="role">
-					<div class="role-head">
-						<h3>Front of House Team Member, Chick-fil-A</h3>
-						<span class="mono muted">2022 – Present</span>
-					</div>
-				</div>
 			</section>
 
 			<section id="skills" class="reveal" aria-labelledby="skills-h">
@@ -214,8 +212,14 @@ const ext = { target: '_blank', rel: 'noopener' };
 						<span class="mono muted">Expected May 2027</span>
 					</div>
 					<p class="muted">Minor in Criminal Justice</p>
-					<h4>Relevant coursework</h4>
-					<ul class="tags">{coursework.map((c) => <li>{c}</li>)}</ul>
+					{
+						coursework.map((g) => (
+							<>
+								<h4>Relevant coursework: {g.name}</h4>
+								<ul class="tags">{g.courses.map((c) => <li>{c}</li>)}</ul>
+							</>
+						))
+					}
 				</div>
 				<div class="cert">
 					<span class="cert-mark" aria-hidden="true">✓</span>
@@ -225,7 +229,7 @@ const ext = { target: '_blank', rel: 'noopener' };
 					</div>
 				</div>
 				<div class="role">
-					<h3>Sigma Phi Epsilon: Vice President of Risk Management</h3>
+					<h3>Sigma Phi Epsilon: Former Vice President of Risk Management</h3>
 				</div>
 			</section>
 
