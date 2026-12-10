@@ -26,6 +26,8 @@ const projects = [
 	{
 		title: 'Wingman',
 		status: 'Live on the App Store',
+		icon: '/projects/wingman-icon.png',
+		image: { src: '/projects/wingman.webp', alt: 'Wingman app screens: home dashboard, ride request and driver portal' },
 		security: 'Request rate limiting against abuse · admin approval before access · private to each organization',
 		description:
 			'Private sober-ride coordination app for Greek life organizations, covering ride requests, live tracking and admin management.',
@@ -39,6 +41,7 @@ const projects = [
 	{
 		title: 'CPA Intake & Case Management System',
 		status: 'Client project',
+		placeholder: 'Screenshots withheld to protect client confidentiality',
 		security: 'MFA/TOTP sign-in · PII masking · redacted CSV exports',
 		description: 'Secure client intake and case management for an accounting firm, built to meet its client data-handling requirements.',
 		features: 'Found and fixed a row-level security recursion bug and a cross-organization privilege escalation before launch.',
@@ -48,10 +51,11 @@ const projects = [
 	{
 		title: 'Spotlight',
 		status: 'In development',
-		security: 'Token-gated public forms · tenant isolation',
-		description: 'Multi-tenant SaaS replacing spreadsheet rate tracking for a media and advertising business.',
-		features: 'Staff dashboard with change tracking and automated email reminders.',
-		tags: ['Multi-tenant SaaS', 'Dashboards', 'Email automation'],
+		security:
+			'Row-level security isolating every tenant · mandatory TOTP 2FA, verified server-side · role checks in every Edge Function · expiring token-gated links · append-only audit log',
+		description: 'Multi-tenant SaaS for radio and media sales teams that automates collecting and tracking advertising rate data from stations.',
+		features: 'Staff dashboard with change tracking, automated email reminders with bounce handling, spreadsheet import/export and PDF reports.',
+		tags: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Edge Functions', 'Tailwind CSS', 'Resend'],
 		links: [],
 	},
 	{
@@ -150,9 +154,16 @@ const ext = { target: '_blank', rel: 'noopener' };
 					{
 						projects.map((p) => (
 							<article class="card">
-								<div class="shot" aria-hidden="true">Screenshot coming soon</div>
+								{p.image ? (
+									<img class="shot" src={p.image.src} alt={p.image.alt} loading="lazy" width="1200" height="600" />
+								) : (
+									<div class="shot" aria-hidden="true">{p.placeholder ?? 'Screenshot coming soon'}</div>
+								)}
 								<div class="card-head">
-									<h3>{p.title}</h3>
+									<h3>
+										{p.icon && <img class="app-icon" src={p.icon} alt="" width="28" height="28" />}
+										{p.title}
+									</h3>
 									{p.status && <span class="status mono">{p.status}</span>}
 								</div>
 								{p.security && (
@@ -354,7 +365,10 @@ const ext = { target: '_blank', rel: 'noopener' };
 			.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: .6rem; transition: transform .2s ease, border-color .2s ease; }
 			.card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 			.card p { margin: 0; font-size: .95rem; }
-			.shot { height: 150px; border-radius: 8px; margin-bottom: .4rem; display: grid; place-items: center; color: #4a525d; font-size: .8rem; background: repeating-linear-gradient(45deg, #151a20 0 10px, #12161b 10px 20px); }
+			.shot { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; border-radius: 8px; margin-bottom: .4rem; display: grid; place-items: center; text-align: center; padding: 0 1rem; color: var(--muted); font-size: .8rem; background: repeating-linear-gradient(45deg, #151a20 0 10px, #12161b 10px 20px); }
+			img.shot { padding: 0; background: #11151a; }
+			.card h3 { display: flex; align-items: center; gap: .55rem; }
+			.app-icon { border-radius: 7px; }
 			.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
 			.status { font-size: .72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: .1rem .55rem; }
 			.security { color: var(--accent); font-size: .9rem !important; }
