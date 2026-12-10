@@ -1,5 +1,6 @@
 // Self-check of the built page: required content present, private data absent.
 // Private data is matched by pattern so this public file never holds the real values.
+// shortcut: only the HTML is scanned, not the resume PDF; re-check any new PDF by hand before publishing it.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
@@ -9,7 +10,6 @@ const forbiddenPatterns = [
 	[/tel:/i, 'phone link'],
 	[/@icloud\.com/i, 'personal email'],
 	[/\b[A-Z]{2} \d{5}\b/, 'state + ZIP (home address)'],
-	[/resume\.pdf/i, 'resume download (on hold)'],
 ];
 
 export function forbiddenFound(html) {
@@ -35,6 +35,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 		'aashe1224.github.io/riderview-site/',
 		'github.com/LabLens-JMU/Frontend',
 		'SY0-701',
+		'href="/Austin_Ashe_Resume.pdf"',
 		'rel="noopener"',
 		...['projects', 'experience', 'skills', 'education', 'contact'].map((id) => `id="${id}"`),
 		'Wingman', 'Spotlight', 'LabLens', 'CPA',
