@@ -35,6 +35,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 		'aashe1224.github.io/riderview-site/',
 		'github.com/LabLens-JMU/Frontend',
 		'SY0-701',
+		'https://aashe1224.github.io/og.png',
 		'href="/Austin_Ashe_Resume.pdf"',
 		'rel="noopener"',
 		...['projects', 'experience', 'skills', 'education', 'contact'].map((id) => `id="${id}"`),
